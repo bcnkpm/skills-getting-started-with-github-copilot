@@ -40,43 +40,42 @@ activities = {
         "participants": ["john@mergington.edu", "olivia@mergington.edu"]
     },
     "Soccer Team": {
-        "description": "Practice soccer skills and compete in team matches",
+        "description": "Practice soccer skills and compete in interschool matches",
         "schedule": "Mondays and Thursdays, 4:00 PM - 5:30 PM",
         "max_participants": 22,
         "participants": ["liam@mergington.edu", "ava@mergington.edu"]
     },
-    "Basketball Team": {
-        "description": "Train in basketball fundamentals and compete against other schools",
-        "schedule": "Tuesdays and Fridays, 4:00 PM - 5:30 PM",
-        "max_participants": 15,
+    "Track and Field": {
+        "description": "Train in running, jumping, and throwing events",
+        "schedule": "Tuesdays and Fridays, 3:30 PM - 5:00 PM",
+        "max_participants": 25,
         "participants": ["noah@mergington.edu", "mia@mergington.edu"]
     },
-    "Art Club": {
-        "description": "Explore drawing, painting, and mixed-media projects",
+    "Drama Club": {
+        "description": "Explore acting, stage performance, and theater production",
         "schedule": "Wednesdays, 3:30 PM - 5:00 PM",
         "max_participants": 18,
-        "participants": ["isabella@mergington.edu", "ethan@mergington.edu"]
+        "participants": ["amelia@mergington.edu", "ethan@mergington.edu"]
     },
-    "Drama Club": {
-        "description": "Develop acting skills and perform in school productions",
-        "schedule": "Thursdays, 3:30 PM - 5:30 PM",
-        "max_participants": 25,
-        "participants": ["lucas@mergington.edu", "amelia@mergington.edu"]
+    "Art Studio": {
+        "description": "Create art using drawing, painting, and mixed media",
+        "schedule": "Thursdays, 3:30 PM - 5:00 PM",
+        "max_participants": 16,
+        "participants": ["isabella@mergington.edu", "lucas@mergington.edu"]
+    },
+    "Science Club": {
+        "description": "Conduct experiments and explore scientific concepts",
+        "schedule": "Tuesdays, 3:30 PM - 4:30 PM",
+        "max_participants": 20,
+        "participants": ["charlotte@mergington.edu", "henry@mergington.edu"]
     },
     "Debate Team": {
-        "description": "Build research, public speaking, and argumentation skills",
-        "schedule": "Tuesdays, 3:30 PM - 5:00 PM",
-        "max_participants": 16,
-        "participants": ["harper@mergington.edu", "leo@mergington.edu"]
-    },
-    "Science Olympiad": {
-        "description": "Prepare for science competitions through experiments and team challenges",
-        "schedule": "Saturdays, 9:00 AM - 12:00 PM",
-        "max_participants": 20,
-        "participants": ["zoe@mergington.edu", "jack@mergington.edu"]
+        "description": "Develop research, public speaking, and argument skills",
+        "schedule": "Mondays, 3:30 PM - 5:00 PM",
+        "max_participants": 14,
+        "participants": ["harper@mergington.edu", "jack@mergington.edu"]
     }
 }
-
 
 @app.get("/")
 def root():

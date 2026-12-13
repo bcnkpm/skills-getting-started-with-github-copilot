@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Clear loading message
       activitiesList.innerHTML = "";
+      activitySelect.innerHTML = '<option value="">-- Select an activity --</option>';
 
       // Populate activities list
       Object.entries(activities).forEach(([name, details]) => {
@@ -28,30 +29,34 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
 
         const participantsSection = document.createElement("div");
-        participantsSection.className = "participants";
+        participantsSection.className = "participants-section";
 
         const participantsHeading = document.createElement("h5");
+        participantsHeading.className = "participants-heading";
         participantsHeading.textContent = "Participants";
-        participantsSection.appendChild(participantsHeading);
 
-        if (details.participants.length > 0) {
-          const participantsList = document.createElement("ul");
-          participantsList.className = "participant-list";
+        const participantCount = document.createElement("span");
+        participantCount.className = "participant-count";
+        participantCount.textContent = details.participants.length;
+        participantsHeading.appendChild(participantCount);
 
+        const participantsList = document.createElement("ul");
+        participantsList.className = "participants-list";
+
+        if (details.participants.length) {
           details.participants.forEach((participant) => {
-            const participantItem = document.createElement("li");
-            participantItem.textContent = participant;
-            participantsList.appendChild(participantItem);
+            const listItem = document.createElement("li");
+            listItem.textContent = participant;
+            participantsList.appendChild(listItem);
           });
-
-          participantsSection.appendChild(participantsList);
         } else {
-          const emptyMessage = document.createElement("p");
-          emptyMessage.className = "participants-empty";
-          emptyMessage.textContent = "No participants yet";
-          participantsSection.appendChild(emptyMessage);
+          const emptyItem = document.createElement("li");
+          emptyItem.className = "participants-empty";
+          emptyItem.textContent = "No one has signed up yet.";
+          participantsList.appendChild(emptyItem);
         }
 
+        participantsSection.append(participantsHeading, participantsList);
         activityCard.appendChild(participantsSection);
         activitiesList.appendChild(activityCard);
 
@@ -88,6 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
         messageDiv.textContent = result.message;
         messageDiv.className = "success";
         signupForm.reset();
+        await fetchActivities();
       } else {
         messageDiv.textContent = result.detail || "An error occurred";
         messageDiv.className = "error";
